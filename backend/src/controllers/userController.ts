@@ -1,18 +1,31 @@
 import { type Request, type Response } from "express";
 import { storyModel } from "../models/userStory.js";
+import aiSummary from "../services/aiSummary.js";
 
 
 export const createStory = async (req: Request, res: Response) => {
     try{
-    const { authorName, jobRole, Courses, structuredStory, batch, company } = req.body;
+    const { authorName, jobRole, originalStory, batch, company } = req.body;
+
+    const response = await aiSummary(originalStory);
+
+    if(!response) {
+        return res.status(400).json({
+            message: "error while creating summary",
+        })
+    }
 
     const storyCreated = await storyModel.create({
         authorName, 
         jobRole, 
-        Courses, 
-        structuredStory, 
+        originalStory,
         batch, 
         company,
+        structuredStory: response.structuredStory,
+        courses: response.courses,
+        techStack: response.techStack,
+        topAdvice: response.topAdvice,
+        difficulty: response.difficulty,
     });
 
     if (storyCreated){

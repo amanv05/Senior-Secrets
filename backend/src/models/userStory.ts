@@ -5,8 +5,15 @@ const storySchema = new mongoose.Schema({
     jobRole: { type: String, required: true },
     company: { type: String, required: true },
     batch: { type: Number, required: true },
-    structuredStory: {type: String, required: true },
-    Courses: String,
+    originalStory: { type: String, required: true },
+
+    //ai generated content 
+    structuredStory: String,
+    techStack: [String],
+    courses: [String],
+    topAdvice: String,
+    difficulty: Number,
+    
     createdAt: { type: Date, default: Date.now }, 
 });
 
